@@ -13,7 +13,7 @@ See the xDMZ project directory on [Committed Sins](https://committedsins.dev/#ot
 | Topic | Title | Slug |
 | --- | --- | --- |
 | mailbox-automation | Mailbox automation | mailbox-automation |
-| website | Site | site |
+| website | Sites | sites |
 
 <!--
 ## Mailbox automation
