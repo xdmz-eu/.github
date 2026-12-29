@@ -6,7 +6,7 @@ The settings I apply to my GitHub organizations and repositories. [`baseline.jso
 
 | Section | Applies to | Purpose |
 | --- | --- | --- |
-| `ruleset` | Default branch of public repositories | Signed commits, no force pushes, no deletion. Forks do not require signatures because upstream commits are often unsigned. |
+| `rulesets` | Public repositories | `baseline-all-branches`: signed commits on every branch except `chatgpt/*`. `baseline-default-branch`: no force pushes and no deletion of the default branch. Forks do not require signatures because upstream commits are often unsigned, so they only get the second one. |
 | `merge_settings` | All repositories | Merge commits and squash with GitHub's default commit texts. Rebase is off because GitHub cannot sign rebased commits. |
 | `security_configurations` | Organization repositories | Public: Dependabot, code scanning, secret scanning, push protection and private vulnerability reporting. Private: the features that are free of charge. |
 | `user_repositories` | Repositories of a user account | The same idea per repository, because user accounts have no code security configurations. |
@@ -15,6 +15,9 @@ The settings I apply to my GitHub organizations and repositories. [`baseline.jso
 
 ## Notes on single values
 
+- `pull_request_bypass` is `own_account` or `none`. `own_account` lets only my own account merge unsigned commits, and only through a pull request. The tool knows the account.
+- `chatgpt/*` covers one level: `chatgpt/topic` is exempt from signatures, `chatgpt/topic/part` is not.
+- `rulesets` are applied in this order, so a rule that moves to another ruleset is never missing in between.
 - `advanced_security` has to be `enabled` in the public configuration as soon as it includes code or secret scanning. It is free for public repositories.
 - `code_scanning_options.allow_advanced` lets repositories with their own CodeQL workflow keep it.
 - With `advanced_security` disabled, GitHub rejects the private configuration unless every feature that depends on it is `disabled` as well. `not_set` leaves a repository's own setting alone.

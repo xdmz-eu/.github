@@ -1,13 +1,27 @@
 {
-  "format_version": 1,
-  "ruleset": {
-    "name": "baseline-default-branch",
-    "target": "branch",
-    "enforcement": "active",
-    "include": ["~DEFAULT_BRANCH"],
-    "rules": ["deletion", "non_fast_forward", "required_signatures"],
-    "not_for_forks": ["required_signatures"]
-  },
+  "format_version": 2,
+  "rulesets": [
+    {
+      "name": "baseline-all-branches",
+      "target": "branch",
+      "enforcement": "active",
+      "include": ["~ALL"],
+      "exclude": ["refs/heads/chatgpt/*"],
+      "rules": ["required_signatures"],
+      "not_for_forks": ["required_signatures"],
+      "pull_request_bypass": "own_account"
+    },
+    {
+      "name": "baseline-default-branch",
+      "target": "branch",
+      "enforcement": "active",
+      "include": ["~DEFAULT_BRANCH"],
+      "exclude": [],
+      "rules": ["deletion", "non_fast_forward"],
+      "not_for_forks": [],
+      "pull_request_bypass": "none"
+    }
+  ],
   "merge_settings": {
     "allow_merge_commit": true,
     "allow_squash_merge": true,
