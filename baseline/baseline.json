@@ -17,7 +17,17 @@
       "enforcement": "active",
       "include": ["~DEFAULT_BRANCH"],
       "exclude": [],
-      "rules": ["deletion", "non_fast_forward"],
+      "rules": ["deletion", "non_fast_forward", "pull_request"],
+      "rule_parameters": {
+        "pull_request": {
+          "allowed_merge_methods": ["merge", "squash"],
+          "required_approving_review_count": 0,
+          "dismiss_stale_reviews_on_push": false,
+          "require_code_owner_review": false,
+          "require_last_push_approval": false,
+          "required_review_thread_resolution": false
+        }
+      },
       "not_for_forks": [],
       "pull_request_bypass": "none"
     }
