@@ -7,7 +7,7 @@ The settings I apply to my GitHub organizations and repositories. [`baseline.jso
 | Section | Applies to | Purpose |
 | --- | --- | --- |
 | `ruleset` | Default branch of public repositories | Signed commits, no force pushes, no deletion. Forks do not require signatures because upstream commits are often unsigned. |
-| `merge_settings` | All repositories | Merge commits and squash with GitHub's default commit texts. Rebase is off because GitHub cannot sign rebased commits. |
+| `merge_settings` | All repositories | Merge commits and squash with GitHub's default commit texts. Rebase is off because GitHub cannot sign rebased commits. Branches are deleted after their pull request is merged. |
 | `security_configurations` | Organization repositories | Public: Dependabot, code scanning, secret scanning, push protection and private vulnerability reporting. Private: the features that are free of charge. |
 | `user_repositories` | Repositories of a user account | The same idea per repository, because user accounts have no code security configurations. |
 | `organization` | Organizations | No default access for members and restricted repository creation. Actions are limited to GitHub and verified creators with a read-only token, fork pull requests need approval, and self-hosted runners are off at repository level. |
